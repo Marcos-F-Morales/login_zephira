@@ -44,16 +44,16 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PUERTO = process.env.PUERTO || 3000;
+const PORT = process.env.PORT || 3000;
 
 (async () => {
   try {
     await sequelize.authenticate();
     console.log('✅ Conexión establecida con la base de datos');
     await sequelize.sync();
-    app.listen(PUERTO, () => {
-      console.log(`🚀 Servidor ejecutándose en: http://localhost:${PUERTO}`);
-      console.log(`📘 Swagger: http://localhost:${PUERTO}/api/docs`);
+    app.listen(PORT, () => {
+      console.log(`🚀 Servidor ejecutándose en: http://localhost:${PORT}`);
+      console.log(`📘 Swagger: http://localhost:${PORT}/api/docs`);
     });
   } catch (error) {
     console.error('❌ Error al conectar con la base de datos:', error.message);
